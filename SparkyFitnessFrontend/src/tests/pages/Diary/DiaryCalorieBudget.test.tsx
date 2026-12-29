@@ -116,6 +116,7 @@ jest.mock('@/pages/Diary/DailyProgress', () => () => null);
 jest.mock('@/pages/Diary/WaterIntake', () => () => null);
 jest.mock('@/pages/Diary/CaffeineCard', () => () => null);
 jest.mock('@/pages/Diary/BloodAlcoholCard', () => () => null);
+jest.mock('@/pages/Diary/LisdexamfetamineCard', () => () => null);
 jest.mock('@/pages/Diary/MealCard', () => () => null);
 jest.mock('@/pages/Diary/ExerciseCard', () => () => null);
 jest.mock('@/pages/Diary/EditFoodEntryDialog', () => () => null);
@@ -191,12 +192,14 @@ it('refreshes the summary budget when the calorie preference changes', () => {
 it('registers the blood alcohol widget for the owner only', () => {
   renderDiary();
   expect(mockWidgetKeys).toContain('bloodAlcohol');
+  expect(mockWidgetKeys).toContain('lisdexamfetamine');
 });
 
 it('does not register the blood alcohol widget when acting on behalf', () => {
   mockIsActingOnBehalf = true;
   renderDiary();
   expect(mockWidgetKeys).not.toContain('bloodAlcohol');
+  expect(mockWidgetKeys).not.toContain('lisdexamfetamine');
   expect(mockWidgetKeys).toContain('caffeine');
 });
 

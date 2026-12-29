@@ -36,6 +36,7 @@ describe('buildWidgetKeys', () => {
       'routines',
       'caffeine',
       'bloodAlcohol',
+      'lisdexamfetamine',
     ]);
   });
 });

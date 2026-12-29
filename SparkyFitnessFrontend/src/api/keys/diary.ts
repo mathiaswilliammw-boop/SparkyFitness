@@ -69,6 +69,12 @@ export const bloodAlcoholKeys = {
     [...bloodAlcoholKeys.all, 'estimate', date] as const,
 };
 
+export const lisdexamfetamineKeys = {
+  all: ['lisdexamfetamine'] as const,
+  active: (date: string) =>
+    [...lisdexamfetamineKeys.all, 'active', date] as const,
+};
+
 export const dailyCompletenessKeys = {
   all: ['dailyCompleteness'] as const,
   day: (date: string) => [...dailyCompletenessKeys.all, 'day', date] as const,
