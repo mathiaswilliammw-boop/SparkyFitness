@@ -15,6 +15,7 @@ import WaterIntake from './WaterIntake';
 import CaffeineCard from './CaffeineCard';
 import { CustomReportCard } from './CustomReportCard';
 import BloodAlcoholCard from './BloodAlcoholCard';
+import LisdexamfetamineCard from './LisdexamfetamineCard';
 import RoutinesCard from './RoutinesCard';
 import { useCustomReportList } from '@/hooks/Reports/useCustomReports';
 import { useWebFeatures } from '@/hooks/Settings/useWebFeatures';
@@ -47,6 +48,7 @@ import {
   BarChart3,
   Coffee,
   Wine,
+  Pill,
   Scale,
   UtensilsCrossed,
   Dumbbell,
@@ -726,6 +728,12 @@ const Diary = () => {
         title: t('diary.bloodAlcohol.title', 'Estimated Blood Alcohol'),
         icon: Wine,
         render: () => <BloodAlcoholCard date={selectedDate} />,
+      });
+      list.push({
+        key: 'lisdexamfetamine',
+        title: t('diary.lisdexamfetamine.title', 'Lisdexamfetamine Kinetics'),
+        icon: Pill,
+        render: () => <LisdexamfetamineCard date={selectedDate} />,
       });
       // Hidden until shown from the Layout button (see DiaryWidgetGrid).
       if (activeUserId) {

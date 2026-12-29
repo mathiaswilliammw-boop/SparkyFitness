@@ -5,6 +5,7 @@ import checkPermissionMiddleware from '../../middleware/checkPermissionMiddlewar
 import { createRequireSelfActor } from '../../middleware/requireSelfMiddleware.js';
 import { getActiveCaffeineKinetics } from '../../services/caffeineKineticsService.js';
 import { getBloodAlcoholEstimate } from '../../services/bloodAlcoholService.js';
+import { getActiveLisdexamfetamineKinetics } from '../../services/lisdexamfetamineKineticsService.js';
 import { isDayString } from '@workspace/shared';
 
 const router = express.Router();
@@ -138,6 +139,72 @@ router.get(
   '/blood-alcohol',
   requireSelfForBloodAlcohol,
   getBloodAlcoholHandler
+);
+
+// Owner-only: medication entries are sensitive health data.
+const requireSelfForLisdexamfetamine = createRequireSelfActor({
+  action: 'reading the lisdexamfetamine kinetics estimate',
+  message:
+    'Forbidden: the lisdexamfetamine kinetics estimate is only available for your own account.',
+});
+
+/**
+ * @swagger
+ * /v2/nutrition/lisdexamfetamine/active:
+ *   get:
+ *     summary: Get estimated active lisdexamfetamine (Venvanse) kinetics for a day
+ *     description: >
+ *       A one-compartment Bateman pharmacokinetic estimate computed from logged
+ *       medication entries matching Venvanse / Vyvanse / Elvanse /
+ *       Lisdexanfetamina / Lisdexamfetamine. For visualization only; not a
+ *       measured blood level or clinical advice. Owner-only.
+ *     tags: [Nutrition]
+ *     security:
+ *       - cookieAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: date
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: date
+ *         description: Target calendar date (YYYY-MM-DD)
+ *     responses:
+ *       200:
+ *         description: Estimated active lisdexamfetamine kinetics response.
+ *       400:
+ *         description: Validation error.
+ *       403:
+ *         description: Refused for a switched or delegated context.
+ */
+const getLisdexamfetamineActiveHandler: RequestHandler = async (
+  req,
+  res,
+  next
+) => {
+  try {
+    const queryResult = DayQuerySchema.safeParse(req.query);
+    if (!queryResult.success) {
+      res.status(400).json({
+        error: 'Validation error',
+        details: queryResult.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await getActiveLisdexamfetamineKinetics(req.userId, {
+      date: queryResult.data.date,
+    });
+    res.status(200).json(result);
+  } catch (error: unknown) {
+    next(error);
+  }
+};
+
+router.get(
+  '/lisdexamfetamine/active',
+  requireSelfForLisdexamfetamine,
+  getLisdexamfetamineActiveHandler
 );
 
 export default router;

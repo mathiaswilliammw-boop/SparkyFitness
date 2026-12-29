@@ -322,6 +322,7 @@ export function buildWidgetKeys(
     'routines',
     'caffeine',
     'bloodAlcohol',
+    'lisdexamfetamine',
   ];
 }
 
@@ -370,6 +371,15 @@ export function generateDefaultLayouts(mealKeys: string[]): DashboardLayouts {
     minW: 4,
     minH: 7,
   });
+  lg.push({
+    i: 'lisdexamfetamine',
+    x: 0,
+    y: lgY + 41,
+    w: 12,
+    h: 12,
+    minW: 4,
+    minH: 7,
+  });
   // md (10 cols): energy + nutrition top row, water below, then meals.
   const md: WidgetLayout[] = [
     { i: 'energy', x: 0, y: 0, w: 4, h: 10, minW: 2, minH: 6 },
@@ -398,6 +408,15 @@ export function generateDefaultLayouts(mealKeys: string[]): DashboardLayouts {
     minW: 4,
     minH: 7,
   });
+  md.push({
+    i: 'lisdexamfetamine',
+    x: 0,
+    y: mdY + 41,
+    w: 10,
+    h: 12,
+    minW: 4,
+    minH: 7,
+  });
   // sm / xs: single column, everything stacked.
   const stacked = (cols: number): WidgetLayout[] => {
     const out: WidgetLayout[] = [];
@@ -420,6 +439,7 @@ export function generateDefaultLayouts(mealKeys: string[]): DashboardLayouts {
     push('routines', 6, 4);
     push('caffeine', 11, 7);
     push('bloodAlcohol', 12, 7);
+    push('lisdexamfetamine', 12, 7);
     return out;
   };
 
