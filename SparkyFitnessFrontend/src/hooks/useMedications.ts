@@ -10,6 +10,7 @@ import {
   dailyCompletenessKeys,
   dailyProgressKeys,
   diaryReportKeys,
+  lisdexamfetamineKeys,
 } from '@/api/keys/diary';
 import type {
   Medication,
@@ -71,6 +72,10 @@ const invalidateDiaryTotals = (queryClient: QueryClient) => {
   });
   queryClient.invalidateQueries({
     queryKey: dailyCompletenessKeys.all,
+    refetchType: 'all',
+  });
+  queryClient.invalidateQueries({
+    queryKey: lisdexamfetamineKeys.all,
     refetchType: 'all',
   });
 };
